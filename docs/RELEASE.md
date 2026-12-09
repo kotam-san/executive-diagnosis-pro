@@ -65,11 +65,9 @@ mainの`a020566`（PR #14）を画面だけ公開しました。GASはバージ�
 
 ## 現在のGit連携
 
-2026-10-26、Cloudflareの「ビルドを無効化」をオンにしました。Git接続は残っていますが、pushやマージで自動ビルド・配備は行われません。PRには即時終了するWorkers Buildsの失敗チェックが付きますが、新しいWorkerバージョンは作られません（同日のPR #1のpushで確認）。
+2026-10-26、Cloudflareの「ビルドを無効化」をオンにしました。2026-12-09、Git接続（Workers Buildsのビルド設定）も`cf builds workers delete`で外しました。PRに即時終了する失敗チェックが付いていたためです。pushやマージで自動ビルド・配備は行われず、PRにWorkers Buildsのチェックも付きません。
 
-配備は手元の`npm run deploy`（または下記の`deploy:built`）だけで行います。自動ビルドを再び有効にする場合は、ビルドコマンドを`npm run build:release`にし、ビルド用変数に`VITE_TURNSTILE_SITE_KEY`を設定してから有効にします。現状の設定（ビルドコマンドなし・`npx wrangler deploy`）のまま有効にしないでください。
-
-push前には、Workers Buildsのチェックが即時終了し新しいバージョンが作られないことを確認します（`npx wrangler versions list`）。
+配備は手元の`npm run deploy`（または下記の`deploy:built`）だけで行います。自動ビルドを再び使う場合は、Git接続を作り直し、ビルドコマンドを`npm run build:release`に、配備コマンドを`npx wrangler deploy`以外の`deploy:built`相当にし、ビルド用変数に`VITE_TURNSTILE_SITE_KEY`を設定してから有効にします。
 
 ## 今後の変更
 

@@ -67,4 +67,4 @@ GAS側のスクリプトプロパティに`CLAUDE_API_KEY`、`SHEET_ID`、`NOTIF
 
 `VITE_GAS_WEBAPP_URL`は検証用エンドポイントの差し替えに使用できます。診断画面のボタンは実際のGASを呼ぶため、手動テストは模擬通信か承認済みの検証環境で行います。
 
-GitHubへのソース保存と本番への配備は別の操作です。Cloudflareの自動ビルドは2026-10-26から無効にしています（[RELEASE.md](docs/RELEASE.md)）。`npm run deploy`は本番配備を実行します。GASとフロントを続けて反映する手順もRELEASE.mdを参照してください。
+GitHubへのソース保存と本番への配備は別の操作です。Cloudflareの自動ビルドは2026-10-26から無効にし、2026-12-09にGit接続も外しました（[RELEASE.md](docs/RELEASE.md)）。`npm run deploy`は本番配備を実行します。GASとフロントを続けて反映する手順もRELEASE.mdを参照してください。
