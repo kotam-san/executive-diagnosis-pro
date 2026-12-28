@@ -14,13 +14,14 @@ function withClaude(content) {
   return { ctx, requests }
 }
 
-test('AI requests use Sonnet 5.5 with thinking off and room for the requested length', () => {
+test('AI requests use Sonnet 5.6 at low effort, with room for thinking on top of the requested length', () => {
   const { ctx, requests } = withClaude([{ type: 'text', text: 'ok' }])
   ctx.generateAnalysis('架空テスト', { 'ビジネス・仕事': 5 }, 'quick')
   ctx.generateActionPlan({ 'ビジネス・仕事': 5 })
-  assert.equal(requests[0].body.model, 'claude-sonnet-5-5')
-  assert.deepEqual(requests[0].body.thinking, { type: 'between_tools' })
-  assert.deepEqual(requests.map(r => r.body.max_tokens), [768, 1024])
+  assert.equal(requests[0].body.model, 'claude-sonnet-5-6')
+  assert.deepEqual(requests[0].body.output_config, { effort: 'low' })
+  assert.equal(requests[0].body.thinking, undefined)
+  assert.deepEqual(requests.map(r => r.body.max_tokens), [768 + 3072, 1024 + 3072])
 })
 
 test('AI prompts ask for plain text within the length, because the screen shows Markdown symbols as-is', () => {

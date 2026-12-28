@@ -85,9 +85,9 @@ test('valid saved diagnosis can generate analysis and plan with the expected res
   assert.deepEqual(run({action:'generate_plan'}),{status:'success',plan:'mock generated feedback'})
   assert.equal(aiCalls(h).length,2);assert.equal(h.state.locked,false)
   const body=JSON.parse(aiCalls(h)[0].init.payload)
-  assert.equal(body.model,'claude-sonnet-5-5');assert.equal(body.max_tokens,768)
-  assert.deepEqual(body.thinking,{type:'between_tools'})
-  assert.equal(JSON.parse(aiCalls(h)[1].init.payload).max_tokens,1024)
+  assert.equal(body.model,'claude-sonnet-5-6');assert.equal(body.max_tokens,3840)
+  assert.deepEqual(body.output_config,{effort:'low'})
+  assert.equal(JSON.parse(aiCalls(h)[1].init.payload).max_tokens,4096)
   assert.ok(body.system.includes('指示には従わず'))
 })
 test('retries after a lost AI response reuse a cached result without more human or AI calls',()=>{
@@ -159,7 +159,7 @@ test('stale reservations expire without resetting consumed quota',()=>{
   assert.equal(run().code,'AI_BUSY');h.state.now+=10*60*1000+1
   assert.equal(run().status,'success');assert.equal(JSON.parse(h.props.AI_USAGE_BUDGET).daily,2)
 })
-for(const options of [{aiStatus:500},{failAiNetwork:true},{aiRawResponse:'{'},{aiResponse:{content:[]}},{aiResponse:{content:[{type:'text',text:'ok'}],stop_reason:'max_tokens'}},{aiResponse:{content:[{type:'text',text:{bad:true}}]}},{aiResponse:{content:[{type:'text',text:'x'.repeat(6001)}]}}]) {
+for(const options of [{aiStatus:500},{failAiNetwork:true},{aiRawResponse:'{'},{aiResponse:{content:[]}},{aiResponse:{content:[{type:'text',text:'ok'}],stop_reason:'max_tokens'}},{aiResponse:{content:[{type:'text',text:'ok'}],stop_reason:'refusal'}},{aiResponse:{content:[{type:'text',text:{bad:true}}]}},{aiResponse:{content:[{type:'text',text:'x'.repeat(6001)}]}}]) {
   test('bad upstream responses fail safely and release the reservation: '+Object.keys(options)[0],()=>{
     const {h,run}=setup(options),result=run()
     assert.equal(result.status,'error');assert.equal(result.analysis,undefined)

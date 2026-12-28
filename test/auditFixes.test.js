@@ -130,7 +130,7 @@ function aiRun(props) {
 
 test('the Claude model defaults to the current ID and can be changed by script property', () => {
   const model = run => JSON.parse(run.h.state.requests.find(r => r.url.includes('anthropic')).init.payload).model
-  assert.equal(model(aiRun({})), 'claude-sonnet-5-5')
+  assert.equal(model(aiRun({})), 'claude-sonnet-5-6')
   assert.equal(model(aiRun({ CLAUDE_MODEL: 'claude-sonnet-4-5' })), 'claude-sonnet-4-5')
 })
 
@@ -140,10 +140,14 @@ test('AI prompts ask for plain text within the length, because the screen shows 
   assert.ok(prompt.includes('**') && prompt.includes('300文字を超えないでください'))
 })
 
-test('thinking is turned off only for Sonnet 5.5, since other models reject the setting', () => {
-  const body = run => JSON.parse(run.h.state.requests.find(r => r.url.includes('anthropic')).init.payload)
-  assert.deepEqual(body(aiRun({})).thinking, { type: 'between_tools' })
-  assert.equal(body(aiRun({ CLAUDE_MODEL: 'claude-sonnet-4-5' })).thinking, undefined)
+test('each model gets only the thinking setting it accepts, so rolling back by script property works', () => {
+  const settings = run => {
+    const { thinking, output_config, max_tokens } = JSON.parse(run.h.state.requests.find(r => r.url.includes('anthropic')).init.payload)
+    return { thinking, output_config, max_tokens }
+  }
+  assert.deepEqual(settings(aiRun({})), { thinking: undefined, output_config: { effort: 'low' }, max_tokens: 3840 })
+  assert.deepEqual(settings(aiRun({ CLAUDE_MODEL: 'claude-sonnet-5-5' })), { thinking: { type: 'between_tools' }, output_config: undefined, max_tokens: 768 })
+  assert.deepEqual(settings(aiRun({ CLAUDE_MODEL: 'claude-sonnet-4-5' })), { thinking: undefined, output_config: undefined, max_tokens: 768 })
 })
 
 test('an invalid Claude model setting fails before reserving AI quota', () => {
