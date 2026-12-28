@@ -1,0 +1,32 @@
+# 失敗メールの件名にこの名前が出る。Diagnosis checks（部品の点検）の失敗と見分けるための名前。
+name: 【至急】診断をお客さんが使えない可能性
+on:
+  schedule:
+    - cron: '23 17 * * *' # 日本時間 2:23。GitHub の混雑で数時間遅れることがある
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: 知らせのメールが届くかを試す（わざと失敗させる）
+        type: boolean
+        default: false
+  pull_request:
+    paths: [scripts/check-availability.mjs, .github/workflows/availability.yml]
+permissions:
+  contents: read
+jobs:
+  availability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/check-availability.mjs
+      - name: 知らせの試し（診断は正常）
+        if: inputs.test_alert
+        run: |
+          echo "::error::これは知らせの試しです。診断は正常に動いています。"
+          exit 1

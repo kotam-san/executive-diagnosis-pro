@@ -20,7 +20,7 @@
 ## 毎月のメンテナンス
 
 1. **最新化**：`git fetch`。作業ツリーが clean なら main を fast-forward する。clean でなければ、そのまま読み取りだけを行い、その旨を報告する。
-2. **死活確認**：`npm run healthcheck -- --require-security-headers`（画面と GAS への GET だけ）。
+2. **死活確認**：`npm run healthcheck -- --require-security-headers`（画面と GAS への GET だけ）。あわせて、毎日の確認（GitHub Actions の `availability.yml`）が有効で、直近2日以内に実行されているかを見る。
 3. **公開版の照合**：`node scripts/verify-production-baseline.mjs --live`。本番画面のファイルが最新の公開記録と一致するか。
 4. **意図しない配備がないか**：`npx wrangler versions list` の最新が、公開記録の Worker 版と同じか。
 5. **GitHub**：main の最新コミットの CI 結果、週次監査（Actions）の直近の結果、開いている PR（Dependabot を含む）の一覧と、それぞれの影響の大きさ（小：Actions やパッチ版、大：メジャー版）。
