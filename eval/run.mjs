@@ -176,7 +176,7 @@ results.sort((a, b) => { const x = order(a), y = order(b); for (let i = 0; i < x
 fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify(results.map(({ request, ...r }) => ({ ...r, requestBody: request.body })), null, 2))
 report(results, outDir)
 // 100万トークンあたりのドル単価（入力, 出力）。表にないモデルは費用を出さない
-const prices = { 'claude-sonnet-4-5': [3, 15], 'claude-sonnet-5-5': [2, 10] }
+const prices = { 'claude-sonnet-4-5': [3, 15], 'claude-sonnet-5-5': [2, 10], 'claude-sonnet-5-6': [2, 10] }
 const usage = results.reduce((sum, r) => {
   const input = r.data?.usage?.input_tokens ?? 0, output = r.data?.usage?.output_tokens ?? 0
   const price = prices[r.request.body.model]

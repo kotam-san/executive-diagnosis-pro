@@ -49,7 +49,7 @@ Turnstileトークンは使い回さず、生成の完了・失敗後にウィ�
 | GASスクリプトプロパティ | `TURNSTILE_SECRET_KEY` | 対応する秘密鍵。VITE変数・Gitへ保存しない |
 | GASスクリプトプロパティ | `AI_SESSION_SECRET` | 推測困難な32文字以上の独立した署名鍵。例：安全な乱数32バイトを16進文字列にしたもの |
 | GASスクリプトプロパティ | `TURNSTILE_ALLOWED_HOSTNAMES` | 任意。既定は`executive-diagnosis-pro.kota-m.workers.dev`。複数はカンマ区切り |
-| GASスクリプトプロパティ | `CLAUDE_MODEL` | 任意。既定は`claude-sonnet-5-5`。`claude-`で始まるIDのみ受け付け、不正値ではAIを止める（利用枠は消費しない） |
+| GASスクリプトプロパティ | `CLAUDE_MODEL` | 任意。既定は`claude-sonnet-5-6`。`claude-`で始まるIDのみ受け付け、不正値ではAIを止める（利用枠は消費しない） |
 | GASスクリプトプロパティ | `SAVE_LIMIT_HOURLY` | 任意。新規保存の1時間あたり上限。既定120（1〜5000）。超過時は`SAVE_LIMITED`、書き込みなし |
 | GASスクリプトプロパティ | `NOTIFY_LIMIT_HOURLY` | 任意。登録通知メールの1時間あたり上限。既定20（1〜500）。超過分は送らず、次に送る通知に省略件数を記載 |
 
@@ -61,12 +61,12 @@ Turnstileは診断が動作するiframe内に置かれるため、許可ホス�
 
 ## モデルの選択
 
-既定は最新のSonnet（2026-10-26時点で`claude-sonnet-5-5`）とする。Sonnet 5.5は何も指定しないと思考してから答えるため遅くなり、出力上限（分析768・プラン1,024トークン）で途中切れする恐れもある。短いコーチ文に思考は不要なので、Sonnet 5.5のときだけ`thinking: {type: "between_tools"}`（思考オフ）を送る。この指定は他のモデルではエラーになるため、`CLAUDE_MODEL`で別モデルに戻したときは送らない。
+既定は最新のSonnet（2026-12-28時点で`claude-sonnet-5-6`）とする。Sonnet 5.6は思考をオフにできないので、`output_config: {effort: "low"}`で思考を短くし、出力上限（分析768・プラン1,024トークン）に思考の分として3,072トークンを足して途中切れを防ぐ。`CLAUDE_MODEL`で`claude-sonnet-5-5`に戻したときは、以前と同じ`thinking: {type: "between_tools"}`（思考オフ）と元の出力上限で送る。どちらの指定も、対応するモデルにだけ送る。
 
 最新版を自動で指す指定（エイリアス）はなく、Sonnetは世代ごとにAPIの仕様が変わってきたため、自動では追わない。新しいSonnetが出たら次の順で更新する。
 
 1. Anthropicの移行ガイドで、思考・出力設定の変更点を確認する。
-2. `gas/Code.gs`の`DEFAULT_CLAUDE_MODEL`と思考オフの条件を新しいIDに合わせ、`npm test`を通す。
+2. `gas/Code.gs`の`DEFAULT_CLAUDE_MODEL`と思考の設定を新しいIDに合わせ、`npm test`を通す。
 3. `node --env-file-if-exists=eval/.env.local eval/run.mjs`で本番版と比べ、速さ・字数・途中切れを確認する（API費用が発生）。
 4. `docs/RELEASE.md`の手順でGASへ反映する。急ぎで戻すときは`CLAUDE_MODEL`に旧IDを設定する。
 

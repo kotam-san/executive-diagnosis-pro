@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "production_deployed_on": "2026-12-28",
+  "deployed_at": "2026-12-28T21:21+09:00",
+  "source_ref": "refs/tags/production-2026-12-28",
+  "source_commit": "5a18095efebd0999b60de096d12eea51d7f51916",
+  "base_ref": "refs/tags/production-2026-11-13",
+  "frontend_origin": "https://executive-diagnosis-pro.kota-m.workers.dev",
+  "worker_version": "6cdcc6b8-3ed4-4687-b0cf-779f4b5abe1c",
+  "worker_changed": false,
+  "gas_project": "リード集計Pro用",
+  "gas_deployment_id_prefix": "AKfycbxer99EX4",
+  "gas_version": 19,
+  "gas_version_description": "2026-12-28 AIコーチを Sonnet 5.6 に（思考は最小）PR #22",
+  "rollback": {
+    "gas_version": 18
+  },
+  "source_sha256": {
+    "gas/Code.gs": "aa68ea0f5a76d82eaffcc89289c609304d8892af0cd59ae2ffcfe1b639ee3bad"
+  },
+  "verified": [
+    "Before the change, the live project code matched the recorded gas/Code.gs (bd24cbb9...) and the manifest had the same settings; the deployment was on version 18.",
+    "Version 19, pulled back after the release, matched the committed gas/Code.gs by SHA-256.",
+    "The existing web app deployment (same ID and URL) was moved to version 19 and reported 19.",
+    "npm test passed (269 tests) with Claude requests mocked.",
+    "GET-only availability checks passed after the release.",
+    "2026-12-28 21:22: the owner ran one quick diagnosis on the live screen and reported no problem with the AI output; the row and the notification email were confirmed."
+  ],
+  "unverified": [
+    "Speed, length and truncation were not measured against Sonnet 5.5 (eval/run.mjs was not run; the owner chose to release without it).",
+    "The CLAUDE_MODEL script property was not inspected; no record of it being set was found. If it is set, it overrides the default model."
+  ],
+  "scope": "GAS only: default Claude model claude-sonnet-5-6 at low effort with extra output room for thinking, and refusal responses treated as an error. The screen is unchanged."
+}
