@@ -36,7 +36,7 @@ npm audit --audit-level=moderate
 
 現在のビルドにはNode.js 24が必要です。Tailwind 4への更新により、対応ブラウザはChrome／Edge 111、Firefox 128、Safari 16.4以降です。CSS設定は`src/index.css`で管理し、旧`tailwind.config.js`と`postcss.config.js`は使用しません。
 
-`verify:baseline`は上記公開版とローカルビルドを照合するコマンドです。以後の機能修正でソースやビルドが変われば不一致になるのが正常です。記録済みの公開版タグをチェックアウトした状態で利用してください。
+`verify:baseline -- --live`は、公開中の画面を公開記録と照合するコマンドです。mainの変更や手元のビルドには左右されないので、不一致なら本番の画面が記録と違います。引数なしでは手元の`dist/`を記録と照合します。こちらは、公開版タグをチェックアウトしてビルドした状態で使います。
 
 公開中の静的ファイルも読み取り照合する場合：
 
